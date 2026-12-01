@@ -1,568 +1,774 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mayank Singh - Portfolio</title>
-    <meta name="description" content="Mayank Singh - B.Tech CSE Student | Data Analyst | Python Developer | Business Analyst Intern at PANTECH Secure Solutions">
-    <meta name="keywords" content="Mayank Singh, Portfolio, Python Developer, Data Analyst, Business Analyst, CSE Student, PSIT">
+    <title>Mayank Singh — AI/ML Engineer, Builder &amp; Founder-Minded Technologist</title>
+    <meta name="description" content="Mayank Singh — AI/ML Engineer, IoT & Edge AI Builder, PGCP-AI at C-DAC Bengaluru. Building Agentic RAG engines, assistive hardware, and quant tools.">
+    <meta name="keywords" content="Mayank Singh, AI Engineer, ML Engineer, Agentic RAG, IoT, Edge AI, C-DAC Bengaluru, PSIT, Python, LangGraph, PySpark">
+
+    <!-- Fonts: Syne (Display), Inter (Body), JetBrains Mono (Code/Metrics) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- EmailJS (Preserved) -->
     <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
     <script>
-    (function(){
-        emailjs.init('SBpwcFPwvrEhmoo6Z');
-    })();
+        (function(){
+            emailjs.init('SBpwcFPwvrEhmoo6Z');
+        })();
     </script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
+    <!-- Subtle Ambient Grid & Cursor Glow -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+    <!-- Top Navigation -->
+    <header class="navbar" id="navbar">
         <div class="nav-container">
-            <div class="nav-logo">
-                <a href="#home" class="logo-link" aria-label="Home">
-                    <span class="logo-badge">MS</span>
-                    <span class="logo-wordmark">Mayank Singh</span>
+            <a href="#home" class="brand" aria-label="Mayank Singh Home">
+                <span class="brand-dot"></span>
+                <span class="brand-code">MS // 01</span>
+                <span class="brand-loc">BLR · IN</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu" aria-label="Primary Navigation">
+                <a href="#about" class="nav-link">Mindset</a>
+                <a href="#skills" class="nav-link">Arsenal</a>
+                <a href="#experience" class="nav-link">Impact</a>
+                <a href="#projects" class="nav-link">Shipped</a>
+                <a href="#education" class="nav-link">Path</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="Open Command Palette">
+                    <span class="cmd-icon"><i class="fas fa-terminal"></i></span>
+                    <span class="cmd-label">Menu</span>
+                    <kbd>Ctrl K</kbd>
+                </button>
+                <a href="resume.pdf" target="_blank" rel="noopener" class="nav-resume">
+                    <span>Resume</span>
+                    <i class="fas fa-arrow-up-right-from-square"></i>
                 </a>
-            </div>
-            <ul class="nav-menu">
-                <li class="nav-item">
-                    <a href="#home" class="nav-link">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#about" class="nav-link">About</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#skills" class="nav-link">Skills</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#experience" class="nav-link">Experience</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#projects" class="nav-link">Projects</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#education" class="nav-link">Education</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#contact" class="nav-link">Contact</a>
-                </li>
-            </ul>
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
+                <button class="hamburger" id="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1 class="hero-title">
-                        Hi, I'm <span class="highlight">Mayank Singh</span>
+    <main>
+        <!-- HERO SECTION -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-left">
+                    <div class="status-pill reveal">
+                        <span class="pulse-dot"></span>
+                        <span>PGCP-AI @ C-DAC BENGALURU &nbsp;·&nbsp; UNBOTHERED &amp; SHIPPING</span>
+                    </div>
+
+                    <h1 class="hero-title reveal">
+                        Building AI &amp; edge systems that <span class="accent-text">actually ship.</span>
                     </h1>
-                    <p class="hero-description">
-                        B.Tech CSE student passionate about solving real-world problems through data and technology. 
-                        Skilled in Python, SQL, and data analysis, with experience building management systems, trading 
-                        backtesters, and assistive tools like Smart Glasses for the visually impaired.
+
+                    <p class="hero-lead reveal">
+                        I'm <strong>Mayank Singh</strong> — an AI/ML engineer and IoT builder with a founder's bias for execution.
+                        Less noise, zero hype-chasing: from self-correcting <em>Agentic RAG</em> engines and Raspberry Pi assistive
+                        smart glasses to quant backtesters and tender-automation pipelines.
                     </p>
-                    <div class="hero-buttons">
-                        <a href="#projects" class="btn btn-primary">View My Work</a>
-                        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-                        <a href="resume.pdf" target="_blank" class="btn btn-secondary btn-download" download>
-                            Download Resume
+
+                    <div class="hero-cta reveal">
+                        <a href="#projects" class="btn btn-primary">
+                            <span>Explore Shipped Work</span>
+                            <i class="fas fa-arrow-down"></i>
+                        </a>
+                        <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">
+                            <i class="fas fa-file-arrow-down"></i>
+                            <span>Download Resume</span>
+                        </a>
+                        <a href="#contact" class="btn btn-outline">
+                            <span>Let's Talk</span>
                         </a>
                     </div>
-                    <div class="hero-social">
-                        <a href="https://www.linkedin.com/in/thakurmayanksingh" target="_blank" class="social-link">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="https://github.com/thakurmayanksingh" target="_blank" class="social-link">
+
+                    <div class="hero-metrics reveal">
+                        <div class="metric-chip">
+                            <span class="metric-val">1.00</span>
+                            <span class="metric-lbl">Ragas Context Precision</span>
+                        </div>
+                        <div class="metric-chip">
+                            <span class="metric-val">+60%</span>
+                            <span class="metric-lbl">Tender Analysis Speed</span>
+                        </div>
+                        <div class="metric-chip">
+                            <span class="metric-val">+15%</span>
+                            <span class="metric-lbl">Vendor Margin Lift</span>
+                        </div>
+                        <div class="metric-chip">
+                            <span class="metric-val">25+</span>
+                            <span class="metric-lbl">Public GitHub Repos</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-socials reveal">
+                        <a href="https://github.com/thakurmayanksingh" target="_blank" rel="noopener" class="social-pill">
                             <i class="fab fa-github"></i>
+                            <span>github/thakurmayanksingh</span>
                         </a>
-                        <a href="mailto:mst29310@gmail.com" class="social-link">
+                        <a href="https://www.linkedin.com/in/thakurmayanksingh" target="_blank" rel="noopener" class="social-pill">
+                            <i class="fab fa-linkedin"></i>
+                            <span>in/thakurmayanksingh</span>
+                        </a>
+                        <button type="button" class="social-pill copy-btn" data-copy="mst29310@gmail.com">
                             <i class="fas fa-envelope"></i>
-                        </a>
+                            <span>mst29310@gmail.com</span>
+                        </button>
                     </div>
                 </div>
-                <div class="hero-image">
-                    <div class="image-container">
-                        <div class="floating-elements">
-                            <div class="floating-element element-1">
-                                <i class="fab fa-python"></i>
-                            </div>
-                            <div class="floating-element element-2">
-                                <i class="fas fa-chart-line"></i>
-                            </div>
-                            <div class="floating-element element-3">
-                                <i class="fas fa-database"></i>
-                            </div>
-                            <div class="floating-element element-4">
-                                <i class="fas fa-brain"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <div class="scroll-arrow"></div>
-        </div>
-    </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">About Me</h2>
-                <p class="section-subtitle">Get to know me better</p>
-            </div>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="about-description">
-                        Hello! I'm a 21-year-old with a curious, slightly sardonic heart who has a strong passion for music, animals, and the outdoors.
-                    </p>
-                    <p class="about-description">
-                        Perhaps it's my serene demeanor or the fact that I truly care, but I've always been the type of person who others open up to. I think it's important to support people in difficult times as well as in pleasant ones. My friends refer to me as the mature person who always puts the needs of others before their own. They're also not incorrect.
-                    </p>
-                    <p class="about-description">
-                        I have a special place in my heart for dogs, and if I'm by myself, you can probably find me strolling around a green space or losing myself in music. Nature is my reset button, and singing is my therapy.
-                    </p>
-                    <p class="about-description">
-                        Sarcasm, which keeps things light while maintaining a strong sense of groundedness, is my secret sauce since life is too short to be taken too seriously. I cherish sincere discussions, enduring friendships, and the small pleasures in life.
-                    </p>
-                    <p class="about-description">
-                        I, the dreamer, the listener, the artist, am reflected in this area. I appreciate you coming by. Let's collaborate, communicate, and perhaps even sing a few songs together.
-                    </p>
-                    <div class="about-stats">
-                        <div class="stat">
-                            <h3>4+</h3>
-                            <p>Years Learning</p>
+                <!-- Right Column: Preserved Profile Picture + Interactive Builder Terminal -->
+                <div class="hero-right reveal">
+                    <div class="profile-hardware-card">
+                        <div class="card-chrome">
+                            <div class="chrome-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <span class="chrome-title">OPERATOR // MAYANK_SINGH</span>
+                            <span class="chrome-badge">ONLINE</span>
                         </div>
-                        <div class="stat">
-                            <h3>15+</h3>
-                            <p>Projects Completed</p>
-                        </div>
-                        <div class="stat">
-                            <h3>1</h3>
-                            <p>Internship Experience</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-image">
-                    <div class="image-placeholder">
-                        <img src="profile.jpg" alt="Profile" />
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Technical Skills</h2>
-                <p class="section-subtitle">Technologies I work with</p>
+                        <div class="profile-frame">
+                            <img src="profile.jpg" alt="Mayank Singh" class="profile-img">
+                            <div class="reticle reticle-tl"></div>
+                            <div class="reticle reticle-tr"></div>
+                            <div class="reticle reticle-bl"></div>
+                            <div class="reticle reticle-br"></div>
+                            <div class="profile-caption">
+                                <span class="caption-tag">AI / ML · IOT · PRODUCT</span>
+                                <span class="caption-note">"Calm in chaos. Obsessed with leverage."</span>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Mini Terminal -->
+                        <div class="mini-terminal">
+                            <div class="terminal-tabs" role="tablist" aria-label="Terminal Presets">
+                                <button type="button" class="term-tab active" data-cmd="whoami">whoami</button>
+                                <button type="button" class="term-tab" data-cmd="mindset">mindset</button>
+                                <button type="button" class="term-tab" data-cmd="latest">latest-build</button>
+                                <button type="button" class="term-tab" data-cmd="help">help</button>
+                            </div>
+                            <div class="terminal-output" id="terminalOutput" aria-live="polite"></div>
+                            <form class="terminal-input-row" id="terminalForm" autocomplete="off">
+                                <span class="prompt-prefix">mayank@blr:~$</span>
+                                <input type="text" id="terminalInput" placeholder="type 'stack', 'ventures', 'clear'..." aria-label="Terminal command input">
+                            </form>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3 class="category-title">Programming Languages</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <i class="fab fa-python"></i>
-                            <span>Python</span>
+        </section>
+
+        <!-- MINDSET & ABOUT (BENTO GRID) -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-eyebrow">01 // OPERATING SYSTEM</span>
+                    <h2 class="section-title">Unbothered coder. Entrepreneurial lens.</h2>
+                    <p class="section-sub">The human behind the terminal and the principles behind every commit.</p>
+                </div>
+
+                <div class="bento-grid">
+                    <article class="bento-card bento-wide reveal">
+                        <div class="bento-tag"><i class="fas fa-user-astronaut"></i> THE HUMAN</div>
+                        <h3>Grounded, slightly sardonic, deeply invested in people.</h3>
+                        <p>
+                            I've always been the calm person in the room that friends open up to — the one who shows up when things are messy, not just when they're easy. Outside of code, I have a soft spot for dogs, long walks through green spaces, and losing myself in music. Nature is my reset button; singing is my therapy.
+                        </p>
+                        <p>
+                            Sarcasm is my secret sauce — it keeps things light while staying grounded. Life is too short to perform busyness; I'd rather build quietly and let the shipped work speak.
+                        </p>
+                    </article>
+
+                    <article class="bento-card reveal">
+                        <div class="bento-tag"><i class="fas fa-bolt"></i> BIAS FOR ACTION</div>
+                        <h3>Code is leverage, not theater.</h3>
+                        <p>
+                            At PANTECH, I didn't just write Python scripts — I parsed 70+ unstructured government tenders (+60% speed) and modeled 30+ vendor combinations to lift profitability by <strong>15%</strong>. I think in unit economics, latency, and real-world adoption.
+                        </p>
+                    </article>
+
+                    <article class="bento-card reveal">
+                        <div class="bento-tag"><i class="fas fa-eye"></i> PURPOSE-DRIVEN</div>
+                        <h3>Tech that changes someone's Tuesday.</h3>
+                        <p>
+                            From multi-threaded Raspberry Pi smart glasses for the visually impaired to self-correcting RAG engines that know when to abstain instead of hallucinate — I care about reliability where it actually matters.
+                        </p>
+                    </article>
+
+                    <article class="bento-card bento-principles bento-wide reveal">
+                        <div class="bento-tag"><i class="fas fa-compass"></i> FOUNDER PRINCIPLES</div>
+                        <div class="principles-list">
+                            <div class="principle-item">
+                                <span class="p-num">01</span>
+                                <div>
+                                    <strong>Ship first, polish in public.</strong>
+                                    <span>Working prototypes beat 40-slide decks every single day.</span>
+                                </div>
+                            </div>
+                            <div class="principle-item">
+                                <span class="p-num">02</span>
+                                <div>
+                                    <strong>Measure impact in ms, %, and ₹.</strong>
+                                    <span>If you can't benchmark it (Ragas, latency, margin), you're guessing.</span>
+                                </div>
+                            </div>
+                            <div class="principle-item">
+                                <span class="p-num">03</span>
+                                <div>
+                                    <strong>Build for edge cases, not demos.</strong>
+                                    <span>Real users have noisy data, slow hardware, and zero patience.</span>
+                                </div>
+                            </div>
+                            <div class="principle-item">
+                                <span class="p-num">04</span>
+                                <div>
+                                    <strong>Stay unbothered.</strong>
+                                    <span>Noise fades. Execution compounds.</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="skill-item">
-                            <i class="fas fa-database"></i>
-                            <span>SQL</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECHNICAL ARSENAL -->
+        <section id="skills" class="section section-alt">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-eyebrow">02 // TECHNICAL ARSENAL</span>
+                    <h2 class="section-title">Full-stack AI, Data &amp; Edge hardware.</h2>
+                    <p class="section-sub">From mathematical foundations and PySpark pipelines to embedded C++ and containerized LLMs.</p>
+                </div>
+
+                <div class="skills-bento">
+                    <div class="skill-group reveal">
+                        <div class="skill-group-head">
+                            <i class="fas fa-code"></i>
+                            <h3>Languages</h3>
                         </div>
-                        <div class="skill-item">
-                            <i class="fab fa-html5"></i>
-                            <span>HTML5</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fab fa-css3-alt"></i>
-                            <span>CSS3</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fab fa-js-square"></i>
-                            <span>JavaScript</span>
+                        <div class="pill-wrap">
+                            <span class="tech-pill">Python</span>
+                            <span class="tech-pill">Java</span>
+                            <span class="tech-pill">SQL</span>
+                            <span class="tech-pill">C++ (Embedded)</span>
+                            <span class="tech-pill">JavaScript</span>
+                            <span class="tech-pill">TypeScript</span>
+                            <span class="tech-pill">HTML5 / CSS3</span>
                         </div>
                     </div>
-                </div>
-                <div class="skill-category">
-                    <h3 class="category-title">Frameworks & Libraries</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <i class="fas fa-table"></i>
-                            <span>Pandas</span>
+
+                    <div class="skill-group reveal">
+                        <div class="skill-group-head">
+                            <i class="fas fa-brain"></i>
+                            <h3>Deep Learning &amp; GenAI</h3>
                         </div>
-                        <div class="skill-item">
-                            <i class="fas fa-chart-bar"></i>
-                            <span>NumPy</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-bolt"></i>
-                            <span>PySpark</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-flask"></i>
-                            <span>Flask</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-chart-line"></i>
-                            <span>Matplotlib</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-chart-area"></i>
-                            <span>Seaborn</span>
+                        <div class="pill-wrap">
+                            <span class="tech-pill highlight-pill">LangGraph</span>
+                            <span class="tech-pill highlight-pill">Agentic RAG</span>
+                            <span class="tech-pill">PyTorch</span>
+                            <span class="tech-pill">TensorFlow 2.x</span>
+                            <span class="tech-pill">Keras</span>
+                            <span class="tech-pill">LLMs</span>
+                            <span class="tech-pill">Prompt Engineering</span>
+                            <span class="tech-pill">CNN / RNN / LSTM</span>
+                            <span class="tech-pill">Transfer Learning</span>
                         </div>
                     </div>
-                </div>
-                <div class="skill-category">
-                    <h3 class="category-title">Databases & Tools</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <i class="fas fa-database"></i>
-                            <span>SQLite</span>
+
+                    <div class="skill-group reveal">
+                        <div class="skill-group-head">
+                            <i class="fas fa-chart-network"></i>
+                            <h3>Machine Learning</h3>
                         </div>
-                        <div class="skill-item">
-                            <i class="fas fa-leaf"></i>
-                            <span>MongoDB</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-fire"></i>
-                            <span>Firebase</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fab fa-git-alt"></i>
-                            <span>Git/GitHub</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-book"></i>
-                            <span>Jupyter</span>
+                        <div class="pill-wrap">
+                            <span class="tech-pill">Gradient Boosting</span>
+                            <span class="tech-pill">Random Forest</span>
+                            <span class="tech-pill">SVM / KNN</span>
+                            <span class="tech-pill">Isolation Forest</span>
+                            <span class="tech-pill">K-Means / DBSCAN</span>
+                            <span class="tech-pill">PCA / t-SNE</span>
+                            <span class="tech-pill">ARIMA</span>
+                            <span class="tech-pill">Recommender Systems</span>
+                            <span class="tech-pill">ROC-AUC / F1 / CV</span>
                         </div>
                     </div>
-                </div>
-                <div class="skill-category">
-                    <h3 class="category-title">Specializations</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <i class="fas fa-search"></i>
-                            <span>Data Analysis</span>
-                        </div>
-                        <div class="skill-item">
+
+                    <div class="skill-group reveal">
+                        <div class="skill-group-head">
                             <i class="fas fa-eye"></i>
-                            <span>Data Visualization</span>
+                            <h3>NLP &amp; Computer Vision</h3>
                         </div>
-                        <div class="skill-item">
-                            <i class="fas fa-chart-pie"></i>
-                            <span>Backtesting</span>
+                        <div class="pill-wrap">
+                            <span class="tech-pill">OpenCV</span>
+                            <span class="tech-pill">YOLO</span>
+                            <span class="tech-pill">R-CNN Family</span>
+                            <span class="tech-pill">ResNet</span>
+                            <span class="tech-pill">Vision Transformers</span>
+                            <span class="tech-pill">BERT / Transformers</span>
+                            <span class="tech-pill">spaCy</span>
+                            <span class="tech-pill">NLTK</span>
+                            <span class="tech-pill">Word2Vec</span>
                         </div>
-                        <div class="skill-item">
+                    </div>
+
+                    <div class="skill-group reveal">
+                        <div class="skill-group-head">
+                            <i class="fas fa-server"></i>
+                            <h3>Big Data &amp; Deployment</h3>
+                        </div>
+                        <div class="pill-wrap">
+                            <span class="tech-pill">Apache Spark (PySpark)</span>
+                            <span class="tech-pill">MLlib / Spark SQL</span>
+                            <span class="tech-pill">Kafka</span>
+                            <span class="tech-pill">FastAPI</span>
+                            <span class="tech-pill">Flask</span>
+                            <span class="tech-pill">Django</span>
+                            <span class="tech-pill">REST APIs</span>
+                            <span class="tech-pill">ETL Pipelines</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group reveal">
+                        <div class="skill-group-head">
                             <i class="fas fa-microchip"></i>
-                            <span>IoT Development</span>
+                            <h3>Cloud, DevOps, DBs &amp; IoT</h3>
                         </div>
-                        <div class="skill-item">
-                            <i class="fas fa-robot"></i>
-                            <span>OpenCV</span>
+                        <div class="pill-wrap">
+                            <span class="tech-pill">Docker</span>
+                            <span class="tech-pill">Kubernetes</span>
+                            <span class="tech-pill">Jenkins (CI/CD)</span>
+                            <span class="tech-pill">AWS / Azure / GCP</span>
+                            <span class="tech-pill">ChromaDB</span>
+                            <span class="tech-pill">MongoDB</span>
+                            <span class="tech-pill">Supabase / Firebase</span>
+                            <span class="tech-pill">SQLite</span>
+                            <span class="tech-pill">Raspberry Pi</span>
+                            <span class="tech-pill">ESP32</span>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="experience">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Experience</h2>
-                <p class="section-subtitle">My professional journey</p>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3 class="timeline-title">Business Analyst Intern</h3>
-                            <span class="timeline-company">PANTECH Secure Solutions</span>
-                            <span class="timeline-date">Oct 2024 - Jan 2025</span>
+        <!-- EXPERIENCE -->
+        <section id="experience" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-eyebrow">03 // REAL-WORLD IMPACT</span>
+                    <h2 class="section-title">Experience</h2>
+                    <p class="section-sub">Where engineering met business metrics.</p>
+                </div>
+
+                <div class="exp-card reveal">
+                    <div class="exp-header">
+                        <div>
+                            <span class="exp-role-badge">INTERNSHIP</span>
+                            <h3>Business Analyst Intern</h3>
+                            <p class="exp-company">PANTECH Secure Solutions &nbsp;·&nbsp; Delhi, India</p>
                         </div>
-                        <p class="timeline-location">Delhi, India</p>
-                        <ul class="timeline-achievements">
-                            <li>Developed and implemented a PDF extraction tool to automate key information retrieval from over 70+ government tender documents, increasing bid analysis efficiency by 60%</li>
-                            <li>Analyzed over 30+ IT equipment and vendor options using Excel and market research tools to identify sourcing combinations that boosted profitability by 15%</li>
-                            <li>Automated data entry and structured pricing, vendor terms, and technical specs for 40+ products by integrating Google Sheets with APIs, reducing manual effort by 50%</li>
-                        </ul>
+                        <span class="exp-date">Oct 2024 – Jan 2025</span>
+                    </div>
+
+                    <div class="exp-metrics-grid">
+                        <div class="exp-metric-box">
+                            <span class="exp-num">+60%</span>
+                            <span class="exp-title">Bid-Analysis Efficiency</span>
+                            <p>Built a Python extraction tool to parse unstructured text from <strong>70+ government tender documents</strong>, eliminating manual data entry.</p>
+                        </div>
+                        <div class="exp-metric-box">
+                            <span class="exp-num">+15%</span>
+                            <span class="exp-title">Profitability Lift</span>
+                            <p>Modeled pricing scenarios for <strong>30+ IT assets</strong> in Advanced Excel, identifying regulation-compliant vendor combinations.</p>
+                        </div>
+                        <div class="exp-metric-box">
+                            <span class="exp-num">-50%</span>
+                            <span class="exp-title">Manual Processing Time</span>
+                            <p>Automated structuring and validation of pricing and specs for <strong>40+ products</strong> via Google Sheets API.</p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Featured Projects</h2>
-                <p class="section-subtitle">Some of my recent work</p>
-            </div>
-            <div class="projects-scroller">
-                <button class="scroll-btn prev" aria-label="Previous projects"><i class="fas fa-chevron-left"></i></button>
-                <div class="projects-track">
-                <div class="project-card featured">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="#" class="project-link">
+        <!-- PROJECTS / SHIPPED WORK -->
+        <section id="projects" class="section section-alt">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-eyebrow">04 // SHIPPED WORK</span>
+                    <h2 class="section-title">Selected Builds &amp; GitHub Lab</h2>
+                    <p class="section-sub">Filter by domain — every card links directly to source code or live deployments.</p>
+                </div>
+
+                <div class="filter-bar reveal" role="tablist" aria-label="Project categories">
+                    <button type="button" class="filter-btn active" data-filter="all">All Builds</button>
+                    <button type="button" class="filter-btn" data-filter="ai">AI &amp; GenAI</button>
+                    <button type="button" class="filter-btn" data-filter="edge">IoT &amp; Edge AI</button>
+                    <button type="button" class="filter-btn" data-filter="quant">Quant &amp; Data</button>
+                    <button type="button" class="filter-btn" data-filter="web">Products &amp; Web</button>
+                </div>
+
+                <div class="projects-grid" id="projectsGrid">
+                    <!-- 1. Agentic RAG Engine -->
+                    <article class="project-card flagship reveal" data-category="ai">
+                        <div class="proj-top">
+                            <span class="proj-badge badge-lime">FLAGSHIP · AI / GENAI</span>
+                            <div class="proj-links">
+                                <a href="https://github.com/thakurmayanksingh/rag_engine_with_hybrid_search" target="_blank" rel="noopener" aria-label="GitHub Repo">
                                     <i class="fab fa-github"></i>
-                                </a>
-                                <a href="#" class="project-link">
-                                    <i class="fas fa-external-link-alt"></i>
                                 </a>
                             </div>
                         </div>
-                        <div class="project-icon">
-                            <i class="fas fa-glasses"></i>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Smart Glasses for Visually Impaired</h3>
-                        <p class="project-description">
-                            Currently designing assistive smart glasses using Raspberry Pi and sensors as a B. Tech final year project, 
-                            aiming to enable navigation, object detection, voice guidance, and text-to-speech reading.
+                        <h3>Agentic RAG Engine with Hybrid Search &amp; Reranking</h3>
+                        <p class="proj-desc">
+                            End-to-end self-correcting RAG engine fusing BM25 and ChromaDB (<code>bge-small</code> FastEmbed ONNX) via Reciprocal Rank Fusion + FlashRank cross-encoder reranking and a LangGraph grade/rewrite/abstention loop. Packaged with FastAPI, Streamlit, Docker, and 12 Pytest tests.
                         </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Raspberry Pi</span>
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">OpenCV</span>
-                            <span class="tech-tag">IoT</span>
+                        <div class="proj-proof">
+                            <span><strong>1.00</strong> Context Precision</span>
+                            <span><strong>0.90</strong> Faithfulness</span>
+                            <span><strong>1.00</strong> Abstention (Ragas)</span>
                         </div>
-                        <div class="project-status">
-                            <span class="status-badge in-progress">In Progress</span>
+                        <div class="proj-tags">
+                            <span>Python</span><span>LangGraph</span><span>ChromaDB</span><span>BM25</span><span>FlashRank</span><span>FastAPI</span><span>Docker</span>
                         </div>
-                    </div>
-                </div>
+                    </article>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://github.com/thakurmayanksingh/BollingerBands_Backtester" class="project-link">
+                    <!-- 2. Smart Glasses -->
+                    <article class="project-card flagship reveal" data-category="edge ai">
+                        <div class="proj-top">
+                            <span class="proj-badge badge-amber">B.TECH CAPSTONE · EDGE AI</span>
+                            <div class="proj-links">
+                                <a href="https://github.com/thakurmayanksingh/smart_glasses_for_visually_impaired" target="_blank" rel="noopener" aria-label="GitHub Repo">
                                     <i class="fab fa-github"></i>
-                                </a>
-                                <a href="https://github.com/thakurmayanksingh/BollingerBands_Backtester" class="project-link">
-                                    <i class="fas fa-external-link-alt"></i>
                                 </a>
                             </div>
                         </div>
-                        <div class="project-icon">
-                            <i class="fas fa-chart-line"></i>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Bollinger Backtesting Model</h3>
-                        <p class="project-description">
-                            Developed a Bollinger Bands backtesting model on 10+ years of historical stock data using Python, 
-                            integrated a custom buy/sell strategy, and improved strategy evaluation with visual insights.
+                        <h3>Smart Glasses for the Visually Impaired</h3>
+                        <p class="proj-desc">
+                            Led software architecture for an AI assistive wearable on Raspberry Pi: a multi-threaded OpenCV pipeline runs real-time object detection and text-to-speech voice guidance concurrently with low-latency edge inference.
                         </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">Pandas</span>
-                            <span class="tech-tag">NumPy</span>
-                            <span class="tech-tag">Matplotlib</span>
-                            <span class="tech-tag">Seaborn</span>
+                        <div class="proj-proof">
+                            <span><strong>Real-Time</strong> Edge Inference</span>
+                            <span><strong>Multi-Threaded</strong> Pipeline</span>
                         </div>
-                    </div>
-                </div>
+                        <div class="proj-tags">
+                            <span>Raspberry Pi</span><span>Python</span><span>OpenCV</span><span>Speech Recognition</span><span>Multithreading</span>
+                        </div>
+                    </article>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://github.com/thakurmayanksingh/Contact-Management-System" class="project-link">
+                    <!-- 3. Bollinger Bands Backtester -->
+                    <article class="project-card reveal" data-category="quant">
+                        <div class="proj-top">
+                            <span class="proj-badge">QUANT · ALGO TRADING</span>
+                            <div class="proj-links">
+                                <a href="https://github.com/thakurmayanksingh/BollingerBands_Backtester" target="_blank" rel="noopener" aria-label="GitHub Repo">
                                     <i class="fab fa-github"></i>
-                                </a>
-                                <a href="https://github.com/thakurmayanksingh/Contact-Management-System" class="project-link">
-                                    <i class="fas fa-external-link-alt"></i>
                                 </a>
                             </div>
                         </div>
-                        <div class="project-icon">
-                            <i class="fas fa-address-book"></i>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Contact Management System</h3>
-                        <p class="project-description">
-                            Built a modular CLI contact management system with role-based access (Admin/Guest), 
-                            supporting CRUD operations, search, and CSV export for efficiently managing 500+ contacts.
+                        <h3>Bollinger Bands Quant Backtester</h3>
+                        <p class="proj-desc">
+                            Ingests 1h / 1y equity data via <code>yfinance</code>, computes volatility bands, executes a custom mean-reversion strategy (buy 3% below lower band, exit at upper band), exports signals to CSV, and renders insights in a web viewer.
                         </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">SQLite</span>
-                            <span class="tech-tag">CLI</span>
-                            <span class="tech-tag">CSV</span>
+                        <div class="proj-tags">
+                            <span>Python</span><span>yfinance</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span>
                         </div>
-                    </div>
-                </div>
-                </div>
-                <button class="scroll-btn next" aria-label="Next projects"><i class="fas fa-chevron-right"></i></button>
-            </div>
-        </div>
-    </section>
+                    </article>
 
-    <!-- Education Section -->
-    <section id="education" class="education">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Education</h2>
-                <p class="section-subtitle">My academic background</p>
-            </div>
-            <div class="education-grid">
-                <div class="education-card">
-                    <div class="education-icon">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <div class="education-content">
-                        <h3 class="education-degree">B.Tech - Computer Science & Engineering</h3>
-                        <h4 class="education-institution">Pranveer Singh Institute of Technology (PSIT)</h4>
-                        <p class="education-specialization">Computer Science and Engineering - Internet of Things [CS-IOT]</p>
-                        <p class="education-duration">2022 - 2026</p>
-                        <p class="education-location">Kanpur, Uttar Pradesh</p>
-                        <div class="education-grade">
-                            <span class="grade-label">Percentage:</span>
-                            <span class="grade-value">74.12% (Till 6th Semester)</span>
+                    <!-- 4. JobHunterAI -->
+                    <article class="project-card reveal" data-category="ai">
+                        <div class="proj-top">
+                            <span class="proj-badge">GENAI · PRODUCT</span>
+                            <div class="proj-links">
+                                <a href="https://github.com/thakurmayanksingh/JobHunterAI" target="_blank" rel="noopener" aria-label="GitHub Repo">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                            </div>
                         </div>
+                        <h3>JobHunterAI</h3>
+                        <p class="proj-desc">
+                            AI-powered job hunting assistant featuring automated resume parsing, semantic job matching, and tailored mock interview prep powered by Gemini Pro.
+                        </p>
+                        <div class="proj-tags">
+                            <span>Python</span><span>Gemini Pro</span><span>NLP</span><span>Resume Parsing</span>
+                        </div>
+                    </article>
+
+                    <!-- 5. AI Tutor Screener -->
+                    <article class="project-card reveal" data-category="ai web">
+                        <div class="proj-top">
+                            <span class="proj-badge badge-live">LIVE ON VERCEL</span>
+                            <div class="proj-links">
+                                <a href="https://github.com/thakurmayanksingh/ai-tutor-screener" target="_blank" rel="noopener" aria-label="GitHub Repo"><i class="fab fa-github"></i></a>
+                                <a href="https://ai-tutor-screener-mayank.vercel.app" target="_blank" rel="noopener" aria-label="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <h3>AI Tutor Screener</h3>
+                        <p class="proj-desc">
+                            Full-stack TypeScript web application built to evaluate and screen AI tutoring workflows with interactive scoring and instant feedback.
+                        </p>
+                        <div class="proj-tags">
+                            <span>TypeScript</span><span>Vercel</span><span>AI Evaluation</span>
+                        </div>
+                    </article>
+
+                    <!-- 6. Smart CV Screener -->
+                    <article class="project-card reveal" data-category="ai web">
+                        <div class="proj-top">
+                            <span class="proj-badge badge-live">LIVE ON VERCEL</span>
+                            <div class="proj-links">
+                                <a href="https://github.com/thakurmayanksingh/smart-cv-screener" target="_blank" rel="noopener" aria-label="GitHub Repo"><i class="fab fa-github"></i></a>
+                                <a href="https://smart-cv-screener.vercel.app" target="_blank" rel="noopener" aria-label="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <h3>Smart CV Screener &amp; HR AI Agent</h3>
+                        <p class="proj-desc">
+                            Automated candidate screening tools supporting multi-CV upload, structured criteria scoring, and instant ranking for fast hiring workflows.
+                        </p>
+                        <div class="proj-tags">
+                            <span>JavaScript</span><span>HTML/CSS</span><span>Vercel</span><span>HR Automation</span>
+                        </div>
+                    </article>
+
+                    <!-- 7. Bilirubin Tech Expo -->
+                    <article class="project-card reveal" data-category="edge">
+                        <div class="proj-top">
+                            <span class="proj-badge">EMBEDDED · HEALTHTECH</span>
+                            <div class="proj-links">
+                                <a href="https://github.com/thakurmayanksingh/Tech-Expo---Bilirubin" target="_blank" rel="noopener" aria-label="GitHub Repo"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <h3>Non-Invasive Bilirubin Detector</h3>
+                        <p class="proj-desc">
+                            Embedded C++ hardware prototype built for Tech Expo to assist in rapid, low-cost bilirubin screening using microcontroller sensor pipelines.
+                        </p>
+                        <div class="proj-tags">
+                            <span>C++ (Embedded)</span><span>IoT Sensors</span><span>Hardware</span>
+                        </div>
+                    </article>
+
+                    <!-- 8. Personal Finance Tracker & Web Scraper -->
+                    <article class="project-card reveal" data-category="quant web">
+                        <div class="proj-top">
+                            <span class="proj-badge">AUTOMATION · UTILITIES</span>
+                            <div class="proj-links">
+                                <a href="https://github.com/thakurmayanksingh/personal_web_scraper" target="_blank" rel="noopener" aria-label="Web Scraper Repo"><i class="fab fa-github"></i></a>
+                                <a href="https://github.com/thakurmayanksingh/Personal_Finance_Tracker_-GUI-Interface-" target="_blank" rel="noopener" aria-label="Finance Tracker Repo"><i class="fas fa-wallet"></i></a>
+                            </div>
+                        </div>
+                        <h3>Personal Web Scraper &amp; Local Finance Tracker</h3>
+                        <p class="proj-desc">
+                            Practical personal tooling: a modular Python web scraper for structured data collection and a local-first Tkinter + SQLite finance tracker with budget visualizations.
+                        </p>
+                        <div class="proj-tags">
+                            <span>Python</span><span>SQLite</span><span>Tkinter</span><span>Web Scraping</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="github-cta reveal">
+                    <a href="https://github.com/thakurmayanksingh?tab=repositories" target="_blank" rel="noopener" class="btn btn-outline">
+                        <i class="fab fa-github"></i>
+                        <span>Browse All 25+ Repositories on GitHub</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION & CERTIFICATIONS -->
+        <section id="education" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-eyebrow">05 // ACADEMIC &amp; CREDENTIALS</span>
+                    <h2 class="section-title">Education &amp; Certifications</h2>
+                    <p class="section-sub">Strong fundamentals in CS, IoT, and applied AI.</p>
+                </div>
+
+                <div class="edu-timeline">
+                    <div class="edu-card current reveal">
+                        <div class="edu-meta">
+                            <span class="edu-year">Aug 2026 – Present</span>
+                            <span class="edu-status">IN PROGRESS</span>
+                        </div>
+                        <h3>PG Certificate Programme in AI (PGCP-AI)</h3>
+                        <p class="edu-inst">C-DAC ACTS, Bengaluru</p>
+                        <p class="edu-detail">
+                            <strong>Coursework:</strong> Mathematics &amp; Statistics for AI, Advanced Programming (Java, Python), Data Analytics, Practical ML, Deep Neural Networks, NLP &amp; Computer Vision, Apache Spark, DevOps for AI/ML, Capstone Project.
+                        </p>
+                    </div>
+
+                    <div class="edu-card reveal">
+                        <div class="edu-meta">
+                            <span class="edu-year">2022 – 2026</span>
+                            <span class="edu-grade">75.6%</span>
+                        </div>
+                        <h3>B.Tech, Computer Science &amp; Engineering (IoT)</h3>
+                        <p class="edu-inst">Pranveer Singh Institute of Technology (PSIT), Kanpur</p>
+                        <p class="edu-detail">
+                            <strong>Coursework:</strong> Data Structures &amp; Algorithms, DBMS, OOPs, Operating Systems, System Design, Software Engineering.
+                        </p>
+                    </div>
+
+                    <div class="edu-card reveal">
+                        <div class="edu-meta">
+                            <span class="edu-year">2020 &amp; 2022</span>
+                            <span class="edu-grade">12th: 74.8% · 10th: 88%</span>
+                        </div>
+                        <h3>Intermediate &amp; Matriculation (CBSE)</h3>
+                        <p class="edu-inst">Allahabad Public School &amp; College, Prayagraj</p>
                     </div>
                 </div>
 
-                <div class="education-card">
-                    <div class="education-icon">
-                        <i class="fas fa-school"></i>
+                <div class="certs-bar reveal">
+                    <span class="certs-label">CERTIFICATIONS:</span>
+                    <div class="certs-list">
+                        <span class="cert-pill"><i class="fas fa-award"></i> Python (Udemy, Infosys Springboard)</span>
+                        <span class="cert-pill"><i class="fas fa-database"></i> SQL Bootcamp (Udemy)</span>
+                        <span class="cert-pill"><i class="fas fa-cloud"></i> Salesforce Agentblazer Champion 2025</span>
+                        <span class="cert-pill"><i class="fas fa-mountain"></i> Trailhead Adventurer</span>
                     </div>
-                    <div class="education-content">
-                        <h3 class="education-degree">Intermediate (12th)</h3>
-                        <h4 class="education-institution">Allahabad Public School & College</h4>
-                        <p class="education-specialization">CBSE Board</p>
-                        <p class="education-duration">2022</p>
-                        <p class="education-location">Prayagraj, Uttar Pradesh</p>
-                        <div class="education-grade">
-                            <span class="grade-label">Percentage:</span>
-                            <span class="grade-value">74.80%</span>
-                        </div>
-                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="section section-alt">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-eyebrow">06 // CONNECT</span>
+                    <h2 class="section-title">Let's build something worth shipping.</h2>
+                    <p class="section-sub">Open to AI/ML engineering roles, high-leverage founding teams, and interesting problems.</p>
                 </div>
 
-                <div class="education-card">
-                    <div class="education-icon">
-                        <i class="fas fa-certificate"></i>
-                    </div>
-                    <div class="education-content">
-                        <h3 class="education-degree">Matriculation (10th)</h3>
-                        <h4 class="education-institution">Allahabad Public School & College</h4>
-                        <p class="education-specialization">CBSE Board</p>
-                        <p class="education-duration">2020</p>
-                        <p class="education-location">Prayagraj, Uttar Pradesh</p>
-                        <div class="education-grade">
-                            <span class="grade-label">Percentage:</span>
-                            <span class="grade-value">88.00%</span>
+                <div class="contact-grid">
+                    <div class="contact-left reveal">
+                        <div class="contact-card">
+                            <div class="c-icon"><i class="fas fa-location-dot"></i></div>
+                            <div>
+                                <span class="c-label">Base</span>
+                                <p>Bengaluru / Prayagraj, India</p>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Get In Touch</h2>
-                <p class="section-subtitle">Let's work together</p>
-            </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
+                        <div class="contact-card">
+                            <div class="c-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <span class="c-label">Email</span>
+                                <p><a href="mailto:mst29310@gmail.com">mst29310@gmail.com</a></p>
+                            </div>
+                            <button type="button" class="mini-copy copy-btn" data-copy="mst29310@gmail.com" aria-label="Copy Email">
+                                <i class="far fa-copy"></i>
+                            </button>
                         </div>
-                        <div class="contact-details">
-                            <h3>Location</h3>
-                            <p>Kanpur, Uttar Pradesh, India</p>
+
+                        <div class="contact-card">
+                            <div class="c-icon"><i class="fas fa-phone"></i></div>
+                            <div>
+                                <span class="c-label">Phone</span>
+                                <p><a href="tel:+916388482337">+91-6388482337</a></p>
+                            </div>
+                            <button type="button" class="mini-copy copy-btn" data-copy="+91-6388482337" aria-label="Copy Phone">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <div class="contact-note">
+                            <span class="pulse-dot"></span>
+                            <span>Usually replies fast — especially if you're building something ambitious.</span>
                         </div>
                     </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>Phone</h3>
-                            <p>+91-6388482337</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>Email</h3>
-                            <p>mst29310@gmail.com</p>
-                        </div>
+
+                    <div class="contact-form-wrap reveal">
+                        <form id="contactForm" onsubmit="sendEmail(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">Name</label>
+                                    <input type="text" id="name" name="name" placeholder="Your name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email" placeholder="you@domain.com" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <input type="text" id="subject" name="subject" placeholder="AI role, venture idea, or collaboration" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="5" placeholder="Tell me what you're building..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                                <span>Send Message</span>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
                     </div>
                 </div>
-                <div class="contact-form">
-                    <form id="contactForm" onsubmit="sendEmail(event)">
-                        <div class="form-group">
-                            <input type="text" id="name" name="name" placeholder="Your Name" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" id="email" name="email" placeholder="Your Email" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="text" id="subject" name="subject" placeholder="Subject" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Send Message</button>
-                    </form>
-                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-text">
-                    <p>&copy; 2026 Mayank Singh. All rights reserved.</p>
-                </div>
-                <div class="footer-social">
-                    <a href="https://www.linkedin.com/in/thakurmayanksingh" target="_blank" class="social-link">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="https://github.com/thakurmayanksingh" target="_blank" class="social-link">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="mailto:mst29310@gmail.com" class="social-link">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                </div>
+        <div class="container footer-inner">
+            <div class="footer-left">
+                <span class="brand-code">MS // 01</span>
+                <p>&copy; 2026 Mayank Singh. Crafted with zero fluff.</p>
+            </div>
+            <div class="footer-links">
+                <a href="https://github.com/thakurmayanksingh" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/thakurmayanksingh" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:mst29310@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
             </div>
         </div>
     </footer>
 
+    <!-- Command Palette Modal (Ctrl+K / Cmd+K) -->
+    <div class="cmd-modal" id="cmdModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command Palette">
+        <div class="cmd-backdrop" id="cmdBackdrop"></div>
+        <div class="cmd-box">
+            <div class="cmd-search-row">
+                <i class="fas fa-terminal"></i>
+                <input type="text" id="cmdSearch" placeholder="Jump to section, copy contact, or open repo..." autocomplete="off">
+                <kbd>ESC</kbd>
+            </div>
+            <ul class="cmd-list" id="cmdList">
+                <li data-action="scroll" data-target="#about"><i class="fas fa-compass"></i><span>Go to Mindset &amp; About</span><kbd>01</kbd></li>
+                <li data-action="scroll" data-target="#skills"><i class="fas fa-layer-group"></i><span>Go to Technical Arsenal</span><kbd>02</kbd></li>
+                <li data-action="scroll" data-target="#experience"><i class="fas fa-briefcase"></i><span>Go to Experience &amp; Impact</span><kbd>03</kbd></li>
+                <li data-action="scroll" data-target="#projects"><i class="fas fa-rocket"></i><span>Go to Shipped Projects</span><kbd>04</kbd></li>
+                <li data-action="scroll" data-target="#education"><i class="fas fa-graduation-cap"></i><span>Go to Education</span><kbd>05</kbd></li>
+                <li data-action="scroll" data-target="#contact"><i class="fas fa-paper-plane"></i><span>Go to Contact</span><kbd>06</kbd></li>
+                <li data-action="copy" data-copy="mst29310@gmail.com"><i class="far fa-copy"></i><span>Copy Email (mst29310@gmail.com)</span><kbd>COPY</kbd></li>
+                <li data-action="link" data-url="resume.pdf"><i class="fas fa-file-pdf"></i><span>Open Updated Resume (PDF)</span><kbd>PDF</kbd></li>
+                <li data-action="link" data-url="https://github.com/thakurmayanksingh"><i class="fab fa-github"></i><span>Open GitHub Profile</span><kbd>EXT</kbd></li>
+                <li data-action="link" data-url="https://www.linkedin.com/in/thakurmayanksingh"><i class="fab fa-linkedin"></i><span>Open LinkedIn Profile</span><kbd>EXT</kbd></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <script src="script.js"></script>
 </body>
 </html>
-
-
-
